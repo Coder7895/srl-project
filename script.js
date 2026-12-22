@@ -82,8 +82,6 @@ const shops = [...street.querySelectorAll('.shop')];
 const map = document.querySelector('details');
 const walker = document.querySelector('.walker');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let walkingTimer;
-let entering = false;
 
 function shopSpacing() {
   return shops[1].offsetLeft - shops[0].offsetLeft;
@@ -109,43 +107,84 @@ map.querySelectorAll('button').forEach((button, index) => {
   };
 });
 
-function walkTo(x) {
-  const left = Math.max(0, Math.min(x - 30, street.clientWidth - 60));
-  walker.classList.toggle('left', left < walker.offsetLeft);
+// The walker stays on the path while the storefronts scroll behind it.
+let stepTimer;
+let entryTimer;
+let destination;
+
+function takeSteps(facingLeft, duration) {
+  walker.classList.toggle('left', facingLeft);
   walker.classList.add('walking');
-  walker.style.left = left + 'px';
-  clearTimeout(walkingTimer);
-  walkingTimer = setTimeout(() => walker.classList.remove('walking'), 380);
+  clearTimeout(stepTimer);
+  stepTimer = setTimeout(() => walker.classList.remove('walking'), duration);
+}
+
+function walkTo(clientX) {
+  const path = street.getBoundingClientRect();
+  const avatar = walker.getBoundingClientRect();
+  const edge = avatar.width / 2 + 4;
+  const x = Math.max(edge, Math.min(clientX - path.left, path.width - edge));
+  const distance = path.left + x - (avatar.left + avatar.width / 2);
+  const duration = Math.min(920, 180 + Math.abs(distance) * 1.8);
+
+  walker.style.setProperty('--travel', duration + 'ms');
+  walker.style.setProperty('--position', (x / path.width) * 100 + '%');
+  if (Math.abs(distance) > 2) takeSteps(distance < 0, duration);
+  return duration;
 }
 
 street.onpointermove = event => {
-  if (!entering && walker.offsetWidth && !reducedMotion.matches) walkTo(event.clientX);
+  if (event.pointerType === 'mouse' && !destination && !reducedMotion.matches) {
+    walkTo(event.clientX);
+  }
+};
+
+// A swipe scrolls the shops natively. Only a completed tap moves the avatar.
+street.onclick = event => {
+  if (event.target === street && !destination && !reducedMotion.matches) {
+    walkTo(event.clientX);
+  }
+};
+
+let previousScroll = 0;
+street.onscroll = () => {
+  const current = street.scrollLeft;
+  if (!destination && !reducedMotion.matches && current !== previousScroll) {
+    takeSteps(current < previousScroll, 180);
+  }
+  previousScroll = current;
 };
 
 shops.forEach(shop => {
   shop.onclick = event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (shop.target === '_blank') {
       const notice = document.querySelector('#notice');
       notice.textContent = 'Opening Central Library in a new tab…';
       setTimeout(() => notice.textContent = '', 3000);
       return;
     }
-    if (!walker.offsetWidth || reducedMotion.matches) return;
+    if (reducedMotion.matches) return;
     event.preventDefault();
-    if (entering) return;
-    entering = true;
+    if (destination) return;
+
+    destination = shop;
     shop.classList.add('entering');
-    walkTo(shop.getBoundingClientRect().left + 168);
-    setTimeout(() => {
+    const building = shop.getBoundingClientRect();
+    // The door sits 70% of the way across the storefront illustration.
+    const travel = walkTo(building.left + building.width * 0.7);
+    entryTimer = setTimeout(() => {
       if (location.hash === '#street') location.hash = shop.hash;
-      entering = false;
-      shop.classList.remove('entering');
-    }, 400);
+    }, travel + 80);
   };
 });
 
 window.addEventListener('hashchange', () => {
+  clearTimeout(entryTimer);
+  clearTimeout(stepTimer);
+  destination?.classList.remove('entering');
+  destination = null;
+  walker.classList.remove('walking');
   map.open = false;
   modal.close();
   window.scrollTo(0, 0);

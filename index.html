@@ -117,7 +117,7 @@
         <div class="promenade">
           <div class="street-heading">
             <h1 id="street-title">Campus Promenade</h1>
-            <p>Move your cursor along the path. Click a storefront to enter.</p>
+            <p>Move or tap along the path. Select a storefront to enter.</p>
             <p class="mobile">Books, events, and campus services.</p>
             <a href="#welcome" aria-label="View student pass">
               <svg class="avatar" aria-hidden="true"><use href="#student"/></svg>
@@ -174,7 +174,16 @@
                 <span>06 &nbsp; / &nbsp; Health Centre</span>
               </a>
             </nav>
-            <svg class="avatar walker" aria-hidden="true"><use href="#student"/></svg>
+            <svg class="avatar walker" viewBox="0 0 174 316" aria-hidden="true">
+              <g stroke="#403329" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                <ellipse cx="89" cy="306" rx="63" ry="8" fill="#624230" opacity=".15" stroke="none"/>
+                <use class="leg" href="#left-leg"/>
+                <use class="leg opposite" href="#right-leg"/>
+                <use class="arm" href="#left-arm"/>
+                <use class="arm opposite" href="#right-arm"/>
+                <use class="body" href="#student-body"/>
+              </g>
+            </svg>
           </div>
           <div class="street-controls">
             <p class="eyebrow mobile">The pebble path</p>
@@ -182,7 +191,7 @@
             <strong>Scroll the street</strong>
             <button aria-label="Previous stop">←</button>
             <button aria-label="Next stop">→</button>
-            <p class="mobile">Swipe left or right to browse the street.<br>Tap a storefront to visit.</p>
+            <p class="mobile">Swipe to browse. Tap the path to walk.<br>Tap a storefront to visit.</p>
           </div>
           <div id="notice" role="status"></div>
         </div>
@@ -528,63 +537,82 @@
           <stop offset="1" stop-color="#46616e"/>
         </linearGradient>
 
+        <!-- Separate limbs let the street avatar walk in any outfit. -->
+        <g id="left-leg">
+          <path fill="var(--skin)" d="M50 250l1 51h22l10-51"/>
+          <path class="trousers" fill="var(--pants)" d="M51 215H88L74 293H45Z"/>
+          <path fill="#705144" d="M51 294q11 4 22 0l2 15q-27 5-39 0-3-4 15-15Z"/>
+          <path d="M37 307q16 4 36-1" stroke="#987564" fill="none"/>
+        </g>
+        <g id="right-leg">
+          <path fill="var(--skin)" d="M91 250l15 52h22l-8-52"/>
+          <path class="trousers" fill="var(--pants)" d="M85 215H121L132 293H104Z"/>
+          <path fill="#705144" d="M105 294q10 4 22-1l16 11q7 10-38 6Z"/>
+          <path d="M107 307q20 2 34-1" stroke="#987564" fill="none"/>
+        </g>
+        <path id="left-arm" fill="var(--skin)" d="M24 203 14 220Q6 231 17 233Q23 236 30 225L40 210"/>
+        <path id="right-arm" fill="var(--skin)" d="M134 211l20 17q8 7 14-1t-12-22"/>
+
+        <g id="student-body">
+          <g fill="var(--skin)">
+            <path d="M29 87Q18 163 86 164T145 84L108 28 52 38Z"/>
+            <path d="M30 87Q6 90 26 114L34 114M143 87Q167 90 147 114L140 114"/>
+          </g>
+          <g class="hair bob" fill="url(#chestnut)">
+            <path d="M50 16Q72 -2 106 7Q165 19 166 94Q166 125 136 155L136 106C116 94 111 65 97 51Q71 94 40 101L43 155Q28 156 8 110C-2 84 7 20 50 16Z"/>
+            <path d="M22 75Q29 32 53 28M60 66Q85 52 90 26M80 17Q110 16 132 45" stroke="#c49673" opacity=".72" fill="none"/>
+          </g>
+          <g class="hair crop" fill="#493232">
+            <path d="M26 95C-1 54 28 9 54 14Q88 -8 119 15C154 17 167 60 146 95L140 84Q99 78 72 57Q56 78 29 83Z"/>
+            <path d="M37 46Q62 8 116 38M93 50Q114 65 131 64" fill="none" stroke="#664842"/>
+          </g>
+          <g class="hair bangs" fill="#6b3931">
+            <path d="M27 151C-2 142 -2 89 10 54Q26 4 85 4Q166 4 166 92Q166 145 139 151L139 76Q120 84 96 75L93 67L89 77Q62 80 31 74Z"/>
+            <path d="M76 15Q62 31 59 60M49 27Q34 41 31 61M85 17Q101 43 100 57M110 19Q127 40 128 64" fill="none" stroke="#976352"/>
+          </g>
+          <g class="hair braids" fill="#4b3128">
+            <path d="M19 83C-5 36 45 3 84 4C127 2 174 34 152 87Q113 67 86 35Q69 60 19 83Z"/>
+            <path id="braid" d="M18 74q-10 7-2 18-9 10-3 17-6 9 0 17-6 9 0 17-6 10 1 18l-2 17 9-5 6 8-1-19q8-7 2-18 7-9 1-18 8-8 1-17 7-8 1-17 7-9-1-15Z"/>
+            <use href="#braid" transform="translate(173) scale(-1 1)"/>
+            <path d="M13 159h14m119 0h14" stroke="#c98976" stroke-width="5"/>
+            <path d="M83 12Q70 39 30 62M90 12Q105 40 134 53" stroke="#6a4739" fill="none"/>
+          </g>
+
+          <g stroke="none">
+            <g class="smile">
+              <g fill="#3c3029">
+                <ellipse cx="57" cy="113" rx="6" ry="7.5"/>
+                <ellipse cx="117" cy="113" rx="6" ry="7.5"/>
+              </g>
+              <circle cx="56" cy="111" r="1.8" fill="#fffdf8"/>
+              <circle cx="116" cy="111" r="1.8" fill="#fffdf8"/>
+              <path d="M80 128q7 8 15 0" fill="none" stroke="#3c3029" stroke-width="2.6"/>
+            </g>
+            <g class="laugh">
+              <path d="M48 114q8-11 17 0m43 0q8-11 17 0" stroke="#382925" stroke-width="3" fill="none"/>
+              <path d="M77 126h20q-9 19-20 0" fill="#793e34"/>
+            </g>
+            <ellipse cx="48" cy="130" rx="11" ry="5.5" fill="#dc796a" opacity=".55"/>
+            <ellipse cx="126" cy="130" rx="11" ry="5.5" fill="#dc796a" opacity=".55"/>
+          </g>
+
+          <path class="trousers" fill="var(--pants)" d="M51 213H121L124 239H49Z"/>
+          <path class="skirt" fill="url(#denim)" d="M53 213H119L137 271Q85 284 37 271Z"/>
+          <path d="M70 153Q84 171 105 153Q131 155 140 180L156 207L141 219Q129 213 120 192L121 219Q89 227 52 219L53 191L34 218L19 210Q35 153 70 153Z" fill="var(--shirt)"/>
+          <path d="M66 154Q83 179 108 154M22 204l13 8m103 2 14-12" stroke="#765244" opacity=".5" fill="none"/>
+          <path class="jacket" fill="#f4dbb0" d="M72 156Q86 170 100 156V221H72Z"/>
+          <path class="overalls" fill="#486989" d="M54 158l8-3 5 27h40l5-27 8 3-4 32 5 34H51l6-34Z"/>
+          <path class="tunic" fill="#b99ab9" d="M52 214Q85 221 121 214L139 258Q92 271 36 258Z"/>
+        </g>
+
         <symbol id="student" viewBox="0 0 174 316">
           <g stroke="#403329" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
             <ellipse cx="89" cy="306" rx="63" ry="8" fill="#624230" opacity=".12" stroke="none"/>
-            <g fill="var(--skin)">
-              <path d="M50 250l1 51h22l10-51m8 0 15 52h22l-8-52"/>
-              <path d="M24 203 14 220Q6 231 17 233Q23 236 30 225L40 210M134 211l20 17q8 7 14-1t-12-22"/>
-              <path d="M29 87Q18 163 86 164T145 84L108 28 52 38Z"/>
-              <path d="M30 87Q6 90 26 114L34 114M143 87Q167 90 147 114L140 114"/>
-            </g>
-            <path fill="#705144" d="M51 294q11 4 22 0l2 15q-27 5-39 0-3-4 15-15Zm54 0q10 4 22-1l16 11q7 10-38 6Z"/>
-            <path d="M37 307q16 4 36-1m34 1q20 2 34-1" stroke="#987564" fill="none"/>
-
-            <g class="hair bob" fill="url(#chestnut)">
-              <path d="M50 16Q72 -2 106 7Q165 19 166 94Q166 125 136 155L136 106C116 94 111 65 97 51Q71 94 40 101L43 155Q28 156 8 110C-2 84 7 20 50 16Z"/>
-              <path d="M22 75Q29 32 53 28M60 66Q85 52 90 26M80 17Q110 16 132 45" stroke="#c49673" opacity=".72" fill="none"/>
-            </g>
-            <g class="hair crop" fill="#493232">
-              <path d="M26 95C-1 54 28 9 54 14Q88 -8 119 15C154 17 167 60 146 95L140 84Q99 78 72 57Q56 78 29 83Z"/>
-              <path d="M37 46Q62 8 116 38M93 50Q114 65 131 64" fill="none" stroke="#664842"/>
-            </g>
-            <g class="hair bangs" fill="#6b3931">
-              <path d="M27 151C-2 142 -2 89 10 54Q26 4 85 4Q166 4 166 92Q166 145 139 151L139 76Q120 84 96 75L93 67L89 77Q62 80 31 74Z"/>
-              <path d="M76 15Q62 31 59 60M49 27Q34 41 31 61M85 17Q101 43 100 57M110 19Q127 40 128 64" fill="none" stroke="#976352"/>
-            </g>
-            <g class="hair braids" fill="#4b3128">
-              <path d="M19 83C-5 36 45 3 84 4C127 2 174 34 152 87Q113 67 86 35Q69 60 19 83Z"/>
-              <path id="braid" d="M18 74q-10 7-2 18-9 10-3 17-6 9 0 17-6 9 0 17-6 10 1 18l-2 17 9-5 6 8-1-19q8-7 2-18 7-9 1-18 8-8 1-17 7-8 1-17 7-9-1-15Z"/>
-              <use href="#braid" transform="translate(173) scale(-1 1)"/>
-              <path d="M13 159h14m119 0h14" stroke="#c98976" stroke-width="5"/>
-              <path d="M83 12Q70 39 30 62M90 12Q105 40 134 53" stroke="#6a4739" fill="none"/>
-            </g>
-
-            <g stroke="none">
-              <g class="smile">
-                <g fill="#3c3029">
-                  <ellipse cx="57" cy="113" rx="6" ry="7.5"/>
-                  <ellipse cx="117" cy="113" rx="6" ry="7.5"/>
-                </g>
-                <circle cx="56" cy="111" r="1.8" fill="#fffdf8"/>
-                <circle cx="116" cy="111" r="1.8" fill="#fffdf8"/>
-                <path d="M80 128q7 8 15 0" fill="none" stroke="#3c3029" stroke-width="2.6"/>
-              </g>
-              <g class="laugh">
-                <path d="M48 114q8-11 17 0m43 0q8-11 17 0" stroke="#382925" stroke-width="3" fill="none"/>
-                <path d="M77 126h20q-9 19-20 0" fill="#793e34"/>
-              </g>
-              <ellipse cx="48" cy="130" rx="11" ry="5.5" fill="#dc796a" opacity=".55"/>
-              <ellipse cx="126" cy="130" rx="11" ry="5.5" fill="#dc796a" opacity=".55"/>
-            </g>
-
-            <path class="trousers" fill="var(--pants)" d="M51 213H121L132 293H104L86 245 74 293H45Z"/>
-            <path class="skirt" fill="url(#denim)" d="M53 213H119L137 271Q85 284 37 271Z"/>
-            <path d="M70 153Q84 171 105 153Q131 155 140 180L156 207L141 219Q129 213 120 192L121 219Q89 227 52 219L53 191L34 218L19 210Q35 153 70 153Z" fill="var(--shirt)"/>
-            <path d="M66 154Q83 179 108 154M22 204l13 8m103 2 14-12" stroke="#765244" opacity=".5" fill="none"/>
-            <path class="jacket" fill="#f4dbb0" d="M72 156Q86 170 100 156V221H72Z"/>
-            <path class="overalls" fill="#486989" d="M54 158l8-3 5 27h40l5-27 8 3-4 32 5 34H51l6-34Z"/>
-            <path class="tunic" fill="#b99ab9" d="M52 214Q85 221 121 214L139 258Q92 271 36 258Z"/>
+            <use href="#left-leg"/>
+            <use href="#right-leg"/>
+            <use href="#left-arm"/>
+            <use href="#right-arm"/>
+            <use href="#student-body"/>
           </g>
         </symbol>
       </defs>

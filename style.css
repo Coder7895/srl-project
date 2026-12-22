@@ -399,6 +399,7 @@ details button:hover { background: var(--wall); }
 .street-heading p { font-size: 17px; }
 .street-heading a { display: none; }
 .path {
+  position: relative;
   flex: 1;
   display: grid;
   min-height: 535px;
@@ -466,19 +467,45 @@ details button:hover { background: var(--wall); }
 
 .walker {
   position: absolute;
-  width: 60px;
-  bottom: 3px;
-  left: 6.6%;
+  width: 54px;
+  bottom: 4px;
+  left: clamp(31px, var(--position, 9%), 100% - 31px);
+  translate: -50% 0;
   pointer-events: none;
-  transition: left .38s ease-out;
+  overflow: visible;
+  transition: left var(--travel, .4s) ease-out;
 }
+
 .walker.left { transform: scaleX(-1); }
-.walker.walking { animation: step .18s infinite alternate; }
-@keyframes step { to { translate: 0 -5px; rotate: 3deg; } }
+.walker .leg { transform-origin: 87px 229px; }
+.walker .arm { transform-origin: 87px 170px; }
+.walker .body { transform-origin: 87px 220px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .walking .leg { animation: stride .48s linear infinite; }
+  .walking .arm { animation: swing .48s ease-in-out infinite; }
+  .walking .body { animation: bounce .24s ease-in-out infinite; }
+  .walking .opposite { animation-delay: -.24s; }
+}
+
+@keyframes stride {
+  0%, 100% { transform: translateX(12px); }
+  50% { transform: translateX(-12px); }
+  75% { transform: translateY(-16px) rotate(-6deg); }
+}
+
+@keyframes swing {
+  0%, 100% { transform: translateX(-9px); }
+  50% { transform: translateX(9px); }
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-7px); }
+}
 
 .street-controls {
   position: absolute;
-  bottom: 26px;
+  top: 42px;
   right: 3%;
   background: var(--paper);
   border: 2px solid;
@@ -510,8 +537,9 @@ details button:hover { background: var(--wall); }
   border-radius: 8px;
 }
 
-@media (pointer: coarse), (max-width: 700px) {
-  .walker { display: none; }
+@media (min-width: 701px) and (max-width: 920px) {
+  .street-controls strong { display: none; }
+  .street-heading h1 { font-size: 58px; }
 }
 
 @media (max-width: 700px) {
@@ -527,12 +555,14 @@ details button:hover { background: var(--wall); }
   .street-heading .avatar { width: min(15vw, 60px); }
   .path { min-height: 458px; background: linear-gradient(transparent 65%, #b9c49b 65% 77%, #e8dfc9 77% 79%, #d9c9ad 79%); }
   .stores { padding-inline: calc(50vw - 120px); scroll-padding-inline: 0; scroll-snap-type: x mandatory; }
-  .shop { top: calc(78% - 306px); scroll-snap-align: center; }
+  .shop { top: calc(77% - 306px); scroll-snap-align: center; }
+  .shop span { margin-top: 5px; }
+  .walker { left: clamp(24px, var(--position, 14%), 100% - 24px); width: 40px; }
   .street-controls { position: static; border: 0; border-radius: 0; padding: 24px; display: grid; grid-template-columns: 1fr auto auto; gap: 6px; }
   .street-controls p { grid-column: 1 / -1; }
   .street-controls h2 { font-size: min(7.5vw, 32px); }
   .street-controls p:last-child { font-size: 15px; line-height: 1.6; margin-top: 8px; }
-  .street-controls button { width: 28px; background: transparent; }
+  .street-controls button { width: 44px; height: 44px; background: transparent; }
 }
 
 /* Shop interiors */
