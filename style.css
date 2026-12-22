@@ -135,23 +135,45 @@ input {
 
 /* Avatar studio and student pass */
 
-/* Customisation stays in the SVG so every instance changes together. */
+/* Each style inherits the active choice through the SVG use elements. */
 .bob { display: var(--bob, inline); }
 .crop { display: var(--crop, none); }
 .bangs { display: var(--bangs, none); }
 .braids { display: var(--braids, none); }
+.curls { display: var(--curls, none); }
+.long { display: var(--long, none); }
+.sweep { display: var(--sweep, none); }
+.buns { display: var(--buns, none); }
+
 .smile { display: var(--smile, inline); }
 .laugh { display: var(--laugh, none); }
+.wink { display: var(--wink, none); }
+.dizzy { display: var(--dizzy, none); }
+.surprise { display: var(--surprise, none); }
+.glasses { display: var(--glasses, none); }
+
+[data-hair]:not([data-hair="0"]) { --bob: none; }
+[data-hair="1"] { --crop: inline; }
+[data-hair="2"] { --bangs: inline; }
+[data-hair="3"] { --braids: inline; }
+[data-hair="4"] { --curls: inline; }
+[data-hair="5"] { --long: inline; }
+[data-hair="6"] { --sweep: inline; }
+[data-hair="7"] { --buns: inline; }
+
+[data-expression]:not([data-expression="0"]) { --smile: none; }
+[data-expression="1"] { --laugh: inline; }
+[data-expression="2"] { --wink: inline; }
+[data-expression="3"] { --dizzy: inline; }
+[data-expression="4"] { --surprise: inline; }
+[data-expression="5"] { --glasses: inline; }
+
 .skirt { display: var(--skirt, inline); }
 .trousers { display: var(--trousers, none); }
 .jacket { display: var(--jacket, none); }
 .overalls { display: var(--overalls, none); }
 .tunic { display: var(--tunic, none); }
 
-[data-hair="1"] { --bob: none; --crop: inline; }
-[data-hair="2"] { --bob: none; --bangs: inline; }
-[data-hair="3"] { --bob: none; --braids: inline; }
-[data-expression="1"] { --smile: none; --laugh: inline; }
 [data-outfit]:not([data-outfit="0"]) { --skirt: none; --trousers: inline; }
 [data-outfit="1"] { --shirt: #82a696; }
 [data-outfit="2"] { --jacket: inline; --shirt: #975a50; --pants: #4e5e44; }
@@ -370,6 +392,18 @@ input {
 #street .brand { display: flex; text-decoration: none; }
 #street .logo { width: 34px; height: 34px; }
 
+#street details { margin-left: auto; }
+.pass-badge {
+  margin-left: 18px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--trim);
+  border-radius: 50%;
+  background: #e3ead9;
+}
+.pass-badge .avatar { height: 38px; }
 details { position: relative; }
 summary { list-style: none; cursor: pointer; }
 details nav {
@@ -478,7 +512,8 @@ details button:hover { background: var(--wall); }
 
 .walker.left { transform: scaleX(-1); }
 .walker .leg { transform-origin: 87px 229px; }
-.walker .arm { transform-origin: 87px 170px; }
+.walker .arm { transform-origin: 56px 160px; }
+.walker .arm.opposite { transform-origin: 118px 160px; }
 .walker .body { transform-origin: 87px 220px; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -489,18 +524,18 @@ details button:hover { background: var(--wall); }
 }
 
 @keyframes stride {
-  0%, 100% { transform: translateX(12px); }
-  50% { transform: translateX(-12px); }
-  75% { transform: translateY(-16px) rotate(-6deg); }
+  0%, 100% { transform: translateX(8px); }
+  50% { transform: translateX(-8px); }
+  75% { transform: translateY(-12px) rotate(-5deg); }
 }
 
 @keyframes swing {
-  0%, 100% { transform: translateX(-9px); }
-  50% { transform: translateX(9px); }
+  0%, 100% { transform: rotate(9deg); }
+  50% { transform: rotate(-9deg); }
 }
 
 @keyframes bounce {
-  50% { transform: translateY(-7px); }
+  50% { transform: translateY(-5px); }
 }
 
 .street-controls {
@@ -516,7 +551,30 @@ details button:hover { background: var(--wall); }
   padding: 4px 15px;
 }
 
-.street-controls strong { margin-right: 28px; }
+/* Small stepping stones provide a direct route to all six stops. */
+.pebbles { display: flex; }
+.street-controls .pebbles button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 36px;
+  background: transparent;
+}
+.pebbles button::before {
+  content: "";
+  width: 12px;
+  height: 9px;
+  border-radius: 45% 60% 50% 55%;
+  background: #d4bc9a;
+  border: 1px solid #887053;
+  rotate: 12deg;
+}
+.pebbles button:nth-child(even)::before { rotate: -15deg; }
+.pebbles button[aria-current="true"]::before {
+  background: var(--navy);
+  border-color: var(--navy);
+  scale: 1.18;
+}
 .street-controls button {
   background: var(--trim);
   font-weight: 700;
@@ -525,7 +583,7 @@ details button:hover { background: var(--wall); }
   height: 36px;
   border-radius: 8px;
 }
-.street-controls button:hover { background: #d8c4ac; }
+.street-controls button:hover { background: #e8dac5; }
 #notice:not(:empty) {
   position: fixed;
   left: 50%;
@@ -538,14 +596,15 @@ details button:hover { background: var(--wall); }
 }
 
 @media (min-width: 701px) and (max-width: 920px) {
-  .street-controls strong { display: none; }
-  .street-heading h1 { font-size: 58px; }
+  .street-controls .pebbles button { width: 24px; }
+  .street-controls { right: 2%; padding-inline: 8px; gap: 4px; }
+  .street-heading h1 { font-size: min(7.3vw, 58px); }
 }
 
 @media (max-width: 700px) {
   #street .masthead { padding: 24px 24px 0; font-size: 11px; min-height: 44px; border: 0; }
   #street .brand { font-size: 11px; }
-  #street .logo, #street details, .street-heading p:not(.mobile), .street-controls strong { display: none; }
+  #street .logo, #street details, .street-heading p:not(.mobile), .pass-badge { display: none; }
   .mobile { display: block; }
   .promenade { min-height: calc(100svh - 44px); }
   .street-heading { background: var(--paper); padding: 17px 24px; position: relative; }
@@ -559,7 +618,9 @@ details button:hover { background: var(--wall); }
   .shop span { margin-top: 5px; }
   .walker { left: clamp(24px, var(--position, 14%), 100% - 24px); width: 40px; }
   .street-controls { position: static; border: 0; border-radius: 0; padding: 24px; display: grid; grid-template-columns: 1fr auto auto; gap: 6px; }
-  .street-controls p { grid-column: 1 / -1; }
+  .street-controls p, .pebbles { grid-column: 1 / -1; }
+  .street-controls .pebbles button { width: min(12vw, 44px); height: 32px; }
+  .street-controls .pebbles { margin: -12px 0 -5px -12px; }
   .street-controls h2 { font-size: min(7.5vw, 32px); }
   .street-controls p:last-child { font-size: 15px; line-height: 1.6; margin-top: 8px; }
   .street-controls button { width: 44px; height: 44px; background: transparent; }
@@ -1031,7 +1092,7 @@ dialog.spread { width: min(730px, 94vw); border-color: var(--sage); }
 }
 .spread #detail h2 { min-height: 2.4em; margin-top: 18px; }
 .spread h3 { margin-bottom: 10px; }
-.spread footer { margin-top: auto; padding: 22px 0 8px; border-top: 1px solid var(--trim); width: 100%; }
+.spread footer { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: auto; padding: 22px 0 8px; border-top: 1px solid var(--trim); width: 100%; }
 
 dialog.ticket { width: min(650px, 94vw); border-color: var(--oak); }
 .ticket #detail { display: grid; grid-template-columns: 71% 29%; min-height: 335px; }
@@ -1054,6 +1115,15 @@ dialog.ticket { width: min(650px, 94vw); border-color: var(--oak); }
   background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 9px, transparent 9px 14px, var(--ink) 14px 15px, transparent 15px 18px);
 }
 
+.plan-event {
+  margin-top: 16px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: white;
+  background: var(--navy);
+  font-weight: 700;
+  font-size: 15px;
+}
 .planner { border-top: 2px dashed var(--trim); grid-column: 1 / -1; }
 .planner form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
 .planner input, .planner button, .planner p, .planner li { font-size: 14px; }
@@ -1079,6 +1149,7 @@ dialog.medical { width: min(490px, 94vw); border-color: var(--rose); }
   .spread #detail h2, #detail h2 { font-size: 40px; min-height: auto; }
   .spread footer, #detail small { padding-top: 14px; }
   .ticket aside { border: 0; border-top: 2px dashed var(--trim); flex-direction: row; gap: 12px; font-size: 28px; padding: 10px; }
+  .planner input { font-size: 16px; }
   .ticket aside::after { height: 30px; margin-top: 0; width: 72px; }
   .ticket #detail aside small { padding: 0; }
 }

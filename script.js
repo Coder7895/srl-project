@@ -24,7 +24,7 @@ const twoDigits = number => String(number).padStart(2, '0');
 const avatar = {};
 const savedAvatar = readSession('hub.avatar', {});
 const tones = ['#f6ccae', '#c98f70', '#ffebdc', '#dfae79', '#9f6148', '#694238'];
-const choices = { hair: 4, expression: 2, skin: tones.length, outfit: 5 };
+const choices = { hair: 8, expression: 6, skin: tones.length, outfit: 5 };
 
 document.querySelectorAll('[data-feature]').forEach(row => {
   const feature = row.dataset.feature;
@@ -60,7 +60,7 @@ document.querySelector('#login-form').onsubmit = event => {
   event.preventDefault();
   const id = studentId.value.trim();
   const student = /^AP(24|25|26)\d{9}$/i.exec(id);
-  const email = /^[^\s@]+@srmap\.edu\.in$/i.test(id);
+  const email = /^[a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*@srmap\.edu\.in$/i.test(id);
 
   if (!student && !email) {
     studentId.setAttribute('aria-invalid', 'true');
@@ -88,23 +88,48 @@ function shopSpacing() {
 }
 
 function scrollToShop(index) {
+  markStop(index);
   const gap = shopSpacing();
   street.scrollTo({ left: gap * index, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
 }
 
-document.querySelectorAll('.street-controls button').forEach((button, i) => {
+document.querySelectorAll('.street-controls > button').forEach((button, i) => {
   button.onclick = () => {
     const gap = shopSpacing();
     street.scrollBy({ left: i ? gap : -gap, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   };
 });
 
-map.querySelectorAll('button').forEach((button, index) => {
-  button.onclick = () => {
+const pebbles = document.querySelector('.pebbles');
+const stops = map.querySelectorAll('button');
+
+function markStop(index) {
+  for (const button of pebbles.children) button.removeAttribute('aria-current');
+  pebbles.children[index].setAttribute('aria-current', 'true');
+}
+
+stops.forEach((button, index) => {
+  const pebble = document.createElement('button');
+  pebble.setAttribute('aria-label', 'Go to ' + button.textContent);
+  pebbles.append(pebble);
+  button.onclick = pebble.onclick = () => {
     map.open = false;
     shops[index].focus({ preventScroll: true });
     scrollToShop(index);
   };
+  shops[index].onfocus = () => markStop(index);
+});
+markStop(0);
+
+document.addEventListener('click', event => {
+  if (!map.contains(event.target)) map.open = false;
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && map.open) {
+    map.open = false;
+    map.querySelector('summary').focus();
+  }
 });
 
 // The walker stays on the path while the storefronts scroll behind it.
@@ -151,6 +176,12 @@ street.onscroll = () => {
   const current = street.scrollLeft;
   if (!destination && !reducedMotion.matches && current !== previousScroll) {
     takeSteps(current < previousScroll, 180);
+  }
+  const focused = shops.indexOf(document.activeElement);
+  const active = shops[focused]?.getBoundingClientRect();
+  if (!active || active.right < 0 || active.left > street.clientWidth) {
+    const limit = street.scrollWidth - street.clientWidth;
+    if (limit > 0) markStop(Math.max(0, Math.min(shops.length - 1, Math.round(current / limit * (shops.length - 1)))));
   }
   previousScroll = current;
 };
@@ -202,6 +233,7 @@ function showCard(template, title) {
   modal.className = ['hours', 'stock'].includes(template) ? 'medical' : template;
   detail.replaceChildren(content);
   modal.showModal();
+  modal.scrollTop = 0;
 }
 
 modal.onclick = event => {
@@ -238,7 +270,7 @@ const books = [
   {
     title: 'Student Handbook', topic: 'Campus essentials',
     description: 'Look up student policies, campus procedures and where to get support.',
-    link: 'https://www.srmap.edu.in/students/', action: 'Student resources'
+    link: 'https://www.srmap.edu.in/students/', action: 'Find handbooks'
   }
 ];
 
@@ -272,7 +304,17 @@ document.querySelectorAll('.postroom button').forEach((button, index) => {
     detail.querySelector('b').textContent = subtitle;
     detail.querySelector('.description').textContent = description;
     detail.querySelector('aside small').textContent = 'No. ' + twoDigits(index + 1);
-    if (button.hasAttribute('data-calendar')) showPlanner();
+    const add = detail.querySelector('.plan-event');
+    if (button.hasAttribute('data-calendar')) {
+      add.remove();
+      showPlanner();
+    } else {
+      add.onclick = () => {
+        add.remove();
+        showPlanner();
+        detail.querySelector('[name="title"]').focus();
+      };
+    }
   };
 });
 
@@ -316,7 +358,14 @@ function showPlanner() {
 
   form.onsubmit = event => {
     event.preventDefault();
-    events.push(Object.fromEntries(new FormData(form)));
+    const entry = Object.fromEntries(new FormData(form));
+    entry.title = entry.title.trim();
+    entry.venue = entry.venue.trim();
+    if (!entry.title || !entry.venue || !Number.isFinite(Date.parse(entry.when))) {
+      message.textContent = 'Add an event name, a valid date and time, and a venue.';
+      return;
+    }
+    events.push(entry);
     form.reset();
     updateCalendar();
   };
