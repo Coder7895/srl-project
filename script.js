@@ -33,6 +33,7 @@ document.querySelectorAll('[data-feature]').forEach(row => {
   const output = row.querySelector('output');
 
   function showChoice(index) {
+    // Wrap from the last option back to the first, and vice versa.
     const current = (index + count) % count;
     avatar[feature] = current;
     document.body.dataset[feature] = current;
@@ -41,7 +42,8 @@ document.querySelectorAll('[data-feature]').forEach(row => {
   }
 
   const saved = savedAvatar[feature];
-  showChoice(Number.isInteger(saved) && saved >= 0 && saved < count ? saved : 0);
+  const validChoice = Number.isInteger(saved) && saved >= 0 && saved < count;
+  showChoice(validChoice ? saved : 0);
   previous.onclick = () => showChoice(avatar[feature] - 1);
   next.onclick = () => showChoice(avatar[feature] + 1);
 });
@@ -87,7 +89,9 @@ function shopSpacing() {
   return shops[1].offsetLeft - shops[0].offsetLeft;
 }
 
-function scrollToShop(index) {
+function goToShop(index) {
+  map.open = false;
+  shops[index].focus({ preventScroll: true });
   markStop(index);
   const gap = shopSpacing();
   street.scrollTo({ left: gap * index, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
@@ -112,11 +116,8 @@ stops.forEach((button, index) => {
   const pebble = document.createElement('button');
   pebble.setAttribute('aria-label', 'Go to ' + button.textContent);
   pebbles.append(pebble);
-  button.onclick = pebble.onclick = () => {
-    map.open = false;
-    shops[index].focus({ preventScroll: true });
-    scrollToShop(index);
-  };
+  button.onclick = () => goToShop(index);
+  pebble.onclick = () => goToShop(index);
   shops[index].onfocus = () => markStop(index);
 });
 markStop(0);
@@ -148,7 +149,8 @@ function walkTo(clientX) {
   const path = street.getBoundingClientRect();
   const avatar = walker.getBoundingClientRect();
   const edge = avatar.width / 2 + 4;
-  const x = Math.max(edge, Math.min(clientX - path.left, path.width - edge));
+  const pointerX = clientX - path.left;
+  const x = Math.max(edge, Math.min(pointerX, path.width - edge));
   const distance = path.left + x - (avatar.left + avatar.width / 2);
   const duration = Math.min(920, 180 + Math.abs(distance) * 1.8);
 
@@ -181,7 +183,11 @@ street.onscroll = () => {
   const active = shops[focused]?.getBoundingClientRect();
   if (!active || active.right < 0 || active.left > street.clientWidth) {
     const limit = street.scrollWidth - street.clientWidth;
-    if (limit > 0) markStop(Math.max(0, Math.min(shops.length - 1, Math.round(current / limit * (shops.length - 1)))));
+    if (limit > 0) {
+      const lastStop = shops.length - 1;
+      const nearest = Math.round(current / limit * lastStop);
+      markStop(Math.max(0, Math.min(nearest, lastStop)));
+    }
   }
   previousScroll = current;
 };

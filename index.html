@@ -7,8 +7,8 @@
     <meta name="description" content="A student-built demo for exploring campus resources, events and services at SRM University–AP.">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy"
-          content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%233e556b'/%3E%3Cpath d='M28 11C9 5 6 19 19 20S28 35 11 29' fill='none' stroke='%23fffdf8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+          content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <link rel="icon" href="assets/images/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
   </head>
@@ -26,14 +26,7 @@
               <p class="eyebrow">The Avatar Studio</p>
               <h1>Make it yours.</h1>
             </div>
-            <svg class="rug" aria-hidden="true" viewBox="0 0 270 84">
-              <g stroke-width="2" stroke="#ae875d" fill="none">
-                <ellipse cx="135" cy="42" rx="133" ry="40" stroke="#3c352e" stroke-width="2.5" fill="#d3aa7d"/>
-                <ellipse cx="135" cy="40" rx="121" ry="33" fill="#eaceaa"/>
-                <ellipse cx="135" cy="40" rx="98" ry="26" stroke-dasharray="4 3" stroke-linecap="round"/>
-                <ellipse cx="135" cy="40" rx="66" ry="14"/>
-              </g>
-            </svg>
+            <img class="rug" src="assets/images/rug.svg" alt="">
             <svg class="avatar" role="img" aria-label="Your student avatar"><use href="#student"/></svg>
             <div class="controls">
               <div data-feature="hair">
@@ -204,6 +197,7 @@
           <div id="notice" role="status"></div>
         </div>
 
+        <!-- The six shops share this drawing. CSS changes the colours and opens the door. -->
         <svg class="artwork" aria-hidden="true">
           <defs>
             <pattern id="stripes" width="34" height="18" patternUnits="userSpaceOnUse">
@@ -328,44 +322,23 @@
             <h2>Today’s learning menu &nbsp; ✦</h2>
             <div class="counter">
               <button>
-                <svg viewBox="0 0 120 100" aria-hidden="true">
-                  <path d="M91 47Q119 40 114 58Q112 69 90 69M20 90H98M47 36q-12-10 0-19M69 36q-12-10 0-19"/>
-                  <path fill="#d9b68f" d="M28 42H94V56Q94 85 61 85T28 56Z"/>
-                </svg>
+                <img src="assets/images/espresso.svg" alt="">
                 <span>Labs</span>
               </button>
               <button>
-                <svg viewBox="0 0 120 100" aria-hidden="true">
-                  <path fill="#a0b98a" d="M23 45Q30 86 60 86T97 45Z"/>
-                  <ellipse cx="60" cy="46" rx="37" ry="9" fill="#cce0ab"/>
-                  <path d="M30 90H91M36 46Q55 37 79 46"/>
-                </svg>
+                <img src="assets/images/matcha.svg" alt="">
                 <span>Clubs</span>
               </button>
               <button>
-                <svg viewBox="0 0 120 100" aria-hidden="true">
-                  <path fill="#eab571" d="M10 70Q26 30 59 30T110 68L89 84 75 76 59 87 42 76 28 85Z"/>
-                  <path d="M34 43 45 79M62 31 59 87M82 38 75 76"/>
-                </svg>
+                <img src="assets/images/croissant.svg" alt="">
                 <span>Workshops</span>
               </button>
               <button>
-                <svg viewBox="0 0 120 100" aria-hidden="true">
-                  <path fill="#b67969" d="M30 56H89L81 90H38Z"/>
-                  <path fill="#e7aaa4" d="M27 60Q23 46 37 44Q37 27 54 29Q69 18 78 38Q96 40 93 60Z"/>
-                  <circle cx="60" cy="29" r="7" fill="#ae4f53"/>
-                  <path d="M47 66l3 18M60 66V85M73 66l-3 18"/>
-                </svg>
+                <img src="assets/images/cupcake.svg" alt="">
                 <span>Internships</span>
               </button>
               <button>
-                <svg viewBox="0 0 120 100" aria-hidden="true">
-                  <g fill="#9fbabb">
-                    <path d="M94 51Q112 40 116 57T100 70L92 54M34 49 9 40 19 66 35 68M60 37Q50 23 63 23T65 37"/>
-                    <path d="M34 45H92Q122 89 65 89T34 45Z"/>
-                    <path d="M37 45 47 36H78L91 45Z"/>
-                  </g>
-                </svg>
+                <img src="assets/images/teapot.svg" alt="">
                 <span>Lectures</span>
               </button>
             </div>
@@ -391,9 +364,7 @@
             <h2>✦ &nbsp; Campus Telephone &nbsp; ✦</h2>
             <div class="receiver" aria-hidden="true">
               <i></i><i></i><i></i>
-              <svg viewBox="0 0 60 75">
-                <path fill="#eacb98" stroke="#3c352e" stroke-width="2" d="M17 7Q1 20 17 42T39 64Q50 68 55 60L45 44 35 49 22 32 29 26Z"/>
-              </svg>
+              <img src="assets/images/telephone.svg" alt="">
             </div>
             <div class="directory">
               <aside>
